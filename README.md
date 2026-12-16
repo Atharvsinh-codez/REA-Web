@@ -32,6 +32,11 @@ The agent then:
 8. **Brings it to life**: working showcases, animations, and micro-interactions, each checked against what the probe measured on the original.
 9. Reviews the result and hands you the project with an honest readiness verdict and the comparison images as evidence.
 
+## Result
+
+A side-by-side comparison tile from a real run: the original site on the left, the rebuilt code on the right.
+
+![Side-by-side comparison of the original site (left) and the build (right)](docs/showcase/comparison.jpeg)
 ## The skills
 
 | Skill | What it is for | Works on its own |
