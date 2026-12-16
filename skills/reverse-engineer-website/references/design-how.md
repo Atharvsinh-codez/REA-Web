@@ -1,39 +1,29 @@
 # design.how skills
 
-[design.how](https://design.how) publishes a set of open design skills (MIT, by Arlan Marat, source: https://github.com/arla6ka/design.how). They are optional companions to this skill. They are installed with a command, not copied into this repository, so they stay up to date with their source.
+The nine open design skills from [design.how](https://design.how) (MIT, © 2026 Arlan Marat, source: https://github.com/arla6ka/design.how) ship in this repository, next to this skill. They are unmodified copies; each folder carries the upstream `LICENSE`.
 
 ## Contents
 
-- Install
+- Where they are
 - Which skill is used where
 - Rules when using them in a clone
+- Updating them
 
-## Install
+## Where they are
 
-The user can run:
+Each one is a sibling of this skill: `../ui-review/SKILL.md`, `../make-font/SKILL.md`, and so on. Installing this repository installs them too, so there is nothing to ask the user for and nothing to download during a run.
 
-```bash
-npx skills@latest add https://design.how
-```
-
-That opens a picker for the skills and the agents to install them for.
-
-When you (the agent) run it, use the non-interactive form and install only what this workflow uses. Ask the user before installing: these are third-party skills that run with the agent's permissions.
+If a sibling folder is missing (a partial install), install it from the source. Ask the user first:
 
 ```bash
 npx --yes skills@latest add https://design.how --skill ui-review --skill make-font --yes
 ```
 
-- Add `--global` to install for the user instead of the current project.
-- `--skill '*'` installs all of them.
-- The project install writes the skills to `./.agents/skills/<name>/`, links them for agents that use their own folder, and records them in `skills-lock.json`.
-- A skill installed during a session may not be listed until the agent restarts. Read `./.agents/skills/<name>/SKILL.md` directly in that case.
-
-Check first whether a skill is already available before installing it again.
+A skill installed during a session may not be listed until the agent restarts. Read its `SKILL.md` directly in that case.
 
 ## Which skill is used where
 
-| design.how skill | What it does | Use in this workflow |
+| Skill | What it does | Use in this workflow |
 |---|---|---|
 | `ui-review` | Critiques a running build, accessibility included, and ranks what is broken | Step 10, as the last pass on the finished build at desktop and mobile width |
 | `make-font` | Measures reference fonts and fits the closest open-licence font to them. Never copies outlines | Step 6, only when the original uses a commercial font and no open font is close enough to pass the comparison |
@@ -45,9 +35,21 @@ Check first whether a skill is already available before installing it again.
 | `make-logo` | Makes a new logo | Not used during a clone. The original's logo is reused or replaced by the user |
 | `make-motion` | Makes a motion video with Remotion | Not used for website animation. Use `web-animations` for that |
 
+Only `ui-review` runs by default. The others run when their condition above is met or the user asks.
+
 ## Rules when using them in a clone
 
 - The original site is the specification. A `ui-review` finding that would make the build look different from the original is reported to the user, not applied. Accessibility, keyboard, focus, and overflow findings are fixed, because those do not change the resting look.
 - `make-font` output is a substitution. Record it in the handover like any other font substitute and re-run the comparison with it.
 - Run the token and design-system skills only after the comparison is settled, and re-run the comparison afterwards. A refactor must not move pixels.
 - These skills have their own instructions and scripts. Follow each skill's `SKILL.md` when you use it.
+
+## Updating them
+
+The copies were taken on 2026-12-16 from `https://design.how` (upstream repository at commit `1ce5304`). To refresh, in a scratch folder:
+
+```bash
+npx --yes skills@latest add https://design.how --skill '*' --copy --yes
+```
+
+Then replace the nine folders under `skills/` with the ones written to `.agents/skills/`, and keep the `LICENSE` file in each.

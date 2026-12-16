@@ -31,7 +31,7 @@ Also needed:
 
 - **Context.dev API key.** Required for screenshots. The user supplies it. See step 2.
 - **Node.js 20 or newer** and a Chromium-based browser for the build screenshots and the probe.
-- **design.how skills** (optional, third party). `ui-review` for the final review and `make-font` for font substitutes. Install and usage: [design-how.md](references/design-how.md).
+- **design.how skills.** Nine third-party design skills that ship next to this one. This workflow uses `../ui-review/SKILL.md` for the final review and `../make-font/SKILL.md` for font substitutes. Where each is used: [design-how.md](references/design-how.md).
 
 `SKILL_DIR` below means the directory that holds this file. Install the script dependencies once:
 
@@ -161,7 +161,7 @@ Read `../design-to-code/SKILL.md` now and follow it with these fixed choices:
 - **Source mode:** reference reconstruction. The Context.dev screenshots are the authoritative reference. Never generate a substitute design.
 - **Live-site inspection:** already done by steps 3 and 5. Use `.rea/reference/` and `.rea/motion/reference/` instead of driving a browser against the original site again.
 - **Copy:** take it from `page.md`. **Images:** use the files in `.rea/reference/assets/`, copied into the project's public folder under descriptive names. **Metadata:** from `metadata.json`.
-- **Fonts:** identify the families from `page.html` and the tiles, then load licensed or open equivalents as `design-to-code` instructs. Do not copy font files from the original site. When no open font is close enough and the difference is visible in the comparison, the `make-font` skill from design.how can fit one ([design-how.md](references/design-how.md)).
+- **Fonts:** identify the families from `page.html` and the tiles, then load licensed or open equivalents as `design-to-code` instructs. Do not copy font files from the original site. When no open font is close enough and the difference is visible in the comparison, the bundled `make-font` skill can fit one ([design-how.md](references/design-how.md)).
 - **Stack:** the one chosen in step 1, scaffolded per [build-stack.md](references/build-stack.md).
 
 Build the resting page first: every section in its default state, no animation yet. Go from macro to micro: page shell and section heights, then the header and hero, then type, then assets, then details, then the mobile layout.
@@ -227,7 +227,7 @@ When the original has no motion and no widgets, the probe report says so. Record
 
 Run the project's own checks (lint, typecheck, production build) and fix what your work broke.
 
-If the `ui-review` skill from design.how is available, run it on the running build at desktop and mobile width and fix what it ranks as blocking, mainly accessibility, keyboard, and overflow problems. A finding that asks for a design different from the original is reported, not applied: the original is the specification. Setup: [design-how.md](references/design-how.md).
+Read `../ui-review/SKILL.md` and run it on the running build at desktop and mobile width. Fix what it ranks as blocking, mainly accessibility, keyboard, and overflow problems. A finding that asks for a design different from the original is reported, not applied: the original is the specification. If the skill is missing, say so in the handover. Details: [design-how.md](references/design-how.md).
 
 Then report:
 

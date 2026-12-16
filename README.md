@@ -52,22 +52,23 @@ Make the feature tabs and the testimonial slider work
 
 When a reference site exists, they measure it and match it. When none exists, they use sensible defaults and stay restrained.
 
-### design.how skills (optional)
+### design.how skills (included)
 
-The workflow can also use the open skills from [design.how](https://design.how). They are installed with one command and are not copied into this repository:
+The nine open skills from [design.how](https://design.how) are included in this repository, so installing REA-Website installs them too. They are unmodified copies under their MIT license.
 
-```bash
-npx skills@latest add https://design.how
-```
+| Skill | What it does | Used by the clone workflow |
+|---|---|---|
+| [`ui-review`](skills/ui-review/SKILL.md) | Critiques a running build, accessibility included, and ranks what is broken | Yes, as the final review |
+| [`make-font`](skills/make-font/SKILL.md) | Fits an open-licence font to the proportions of fonts you like. Never copies outlines | When no open font is close enough to the original's |
+| [`token-mapping`](skills/token-mapping/SKILL.md) | Reports how hardcoded style values map onto your design tokens | On request, after the clone matches |
+| [`build-design-system`](skills/build-design-system/SKILL.md) | Builds a design system from the UI an app already ships | On request, after handover |
+| [`migrate-design-system`](skills/migrate-design-system/SKILL.md) | Moves screens onto an existing system's components | When cloning into a project that has a design system |
+| [`component-docs`](skills/component-docs/SKILL.md) | Documents a component | On request |
+| [`design-system-boss`](skills/design-system-boss/SKILL.md) | Routes vague whole-app design system requests to the others | No |
+| [`make-logo`](skills/make-logo/SKILL.md) | Makes a logo | No |
+| [`make-motion`](skills/make-motion/SKILL.md) | Makes a motion video with Remotion | No. Website animation is `web-animations` |
 
-| design.how skill | Where the workflow uses it |
-|---|---|
-| `ui-review` | Final review of the finished build: accessibility, keyboard, overflow, ranked findings |
-| `make-font` | An open-licence substitute font fitted to the original's proportions, when no existing open font is close enough |
-| `token-mapping`, `build-design-system` | After the clone matches, when you want it cleaned up into tokens or a design system |
-
-Details and the rules for using them in a clone: [design-how.md](skills/reverse-engineer-website/references/design-how.md).
-
+All nine also work on their own. Where each fits and how to refresh the copies: [design-how.md](skills/reverse-engineer-website/references/design-how.md).
 ## How it works
 
 ```mermaid
@@ -96,7 +97,7 @@ flowchart LR
 
 ## Install
 
-Install all five skills and keep them side by side. They refer to each other by relative path.
+Install all the skills (five of ours plus the nine from design.how) and keep them side by side. They refer to each other by relative path.
 
 ```bash
 npx skills add https://github.com/Atharvsinh-codez/REA-Website
@@ -128,12 +129,6 @@ npm install --prefix ~/.factory/skills/reverse-engineer-website/scripts
 ```
 
 The agent runs this itself if you skip it.
-
-Optionally add the design.how skills:
-
-```bash
-npx skills@latest add https://design.how
-```
 
 ## Use it
 
@@ -168,7 +163,7 @@ REA-Website/
     │   │   ├── context-dev.md           capture options, output, failures, limits
     │   │   ├── build-stack.md           Next.js (recommended), Vite, other stacks
     │   │   ├── comparison-loop.md       how to read the diff and what to fix first
-    │   │   └── design-how.md            installing and using the design.how skills
+    │   │   └── design-how.md            where the design.how skills are used
     │   └── scripts/
     │       ├── capture.mjs              Context.dev full-page capture
     │       ├── slice.mjs                cut a tall screenshot into readable tiles
@@ -189,11 +184,23 @@ REA-Website/
     │   ├── SKILL.md
     │   ├── agents/
     │   └── references/recipes.md
-    └── interactive-showcases/           tabs, accordions, carousels, demos
-        ├── SKILL.md
-        ├── agents/
-        └── references/patterns.md
+    ├── interactive-showcases/           tabs, accordions, carousels, demos
+    │   ├── SKILL.md
+    │   ├── agents/
+    │   └── references/patterns.md
+    └── design.how skills                unmodified copies, MIT, one folder each
+        ├── ui-review/
+        ├── make-font/
+        ├── token-mapping/
+        ├── build-design-system/
+        ├── migrate-design-system/
+        ├── component-docs/
+        ├── design-system-boss/
+        ├── make-logo/
+        └── make-motion/
 ```
+
+The design.how folders sit directly in `skills/`, at the same level as the others.
 
 During a run the agent keeps its working files in `.rea/` at the root of your project:
 
@@ -301,7 +308,7 @@ carouselsWorking                 1      0   <- differs
 
 - [`design-to-code`](https://github.com/Atharvsinh-codez/skills) by Atharv Jadav. The copy in `skills/design-to-code/` is taken from commit `8148865` of that repository, unmodified, under its MIT license.
 - [Context.dev](https://www.context.dev) for the capture API.
-- [design.how](https://design.how) skills by Arlan Marat ([source](https://github.com/arla6ka/design.how), MIT). Referenced and installed on demand, not redistributed here.
+- [design.how](https://design.how) skills by Arlan Marat ([source](https://github.com/arla6ka/design.how), MIT). The nine skill folders are unmodified copies taken from design.how on 2026-12-16, each with the upstream `LICENSE`.
 
 ## License
 
