@@ -66,3 +66,41 @@ export async function caption(width, height, labels) {
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}"><rect width="100%" height="100%" fill="#111111"/>${texts}</svg>`;
   return sharp(Buffer.from(svg)).png().toBuffer();
 }
+
+/**
+ * Lays labelled images out in a grid: one caption strip above each image, `columns` cells per row.
+ * Images wider than `cellWidth` are scaled down; smaller ones keep their size.
+ */
+export async function contactSheet(items, file, { columns = 3, cellWidth = 480, gap = 12 } = {}) {
+  if (items.length === 0) return null;
+  const captionHeight = 24;
+  const cells = await Promise.all(
+    items.map(async ({ label, buffer }) => {
+      const { data, info } = await sharp(buffer, OPEN)
+        .resize({ width: cellWidth, withoutEnlargement: true })
+        .png()
+        .toBuffer({ resolveWithObject: true });
+      return { label, data, width: info.width, height: info.height };
+    }),
+  );
+  const composites = [];
+  let top = gap;
+  for (let start = 0; start < cells.length; start += columns) {
+    const row = cells.slice(start, start + columns);
+    for (const [column, cell] of row.entries()) {
+      const left = gap + column * (cellWidth + gap);
+      composites.push({ input: await caption(cellWidth, captionHeight, [{ x: 0, text: cell.label }]), left, top });
+      composites.push({ input: cell.data, left, top: top + captionHeight });
+    }
+    top += captionHeight + Math.max(...row.map((cell) => cell.height)) + gap;
+  }
+  const used = Math.min(columns, cells.length);
+  await sharp({
+    create: { width: gap + used * (cellWidth + gap), height: top, channels: 4, background: '#2a2a2a' },
+    limitInputPixels: false,
+  })
+    .composite(composites)
+    .png()
+    .toFile(file);
+  return file;
+}

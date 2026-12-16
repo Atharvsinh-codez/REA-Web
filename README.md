@@ -2,13 +2,13 @@
 
 # REA-Website
 
-**Reverse engineer any website. Paste a URL, get the same site back as real code.**
+**Reverse engineer any website. Paste a URL, get the same site back as real code, with its animations and working interactive sections.**
 
-An agent skill that captures a live page with Context.dev, rebuilds it with the `design-to-code` skill,
-and compares the result side by side with the original until the two match.
+A set of agent skills that capture a live page with Context.dev, rebuild it with the `design-to-code` skill,
+compare the result side by side with the original until the two match, and then bring it to life.
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-2563eb?style=flat-square)](LICENSE)
-[![Agent Skill](https://img.shields.io/badge/agent-skill-f97316?style=flat-square)](skills/reverse-engineer-website/SKILL.md)
+[![Agent Skills](https://img.shields.io/badge/agent-skills-f97316?style=flat-square)](skills/reverse-engineer-website/SKILL.md)
 [![Default stack](https://img.shields.io/badge/default-Next.js-000000?style=flat-square&logo=nextdotjs)](skills/reverse-engineer-website/references/build-stack.md)
 [![Capture](https://img.shields.io/badge/capture-Context.dev-1d4ed8?style=flat-square)](https://www.context.dev)
 
@@ -16,7 +16,7 @@ and compares the result side by side with the original until the two match.
 
 ## What it does
 
-You connect this skill to your coding agent and send it a link:
+You connect these skills to your coding agent and send it a link:
 
 > Reverse engineer https://example.com
 
@@ -25,10 +25,48 @@ The agent then:
 1. Asks which stack you want. **Next.js is the recommended default.** Vite + React or any other stack works too.
 2. Asks for your [Context.dev](https://www.context.dev) API key, once, and stores it in a git-ignored file.
 3. Captures the page through Context.dev: a high-quality **full-page screenshot from hero to footer** on desktop and mobile, plus the page copy, every image, and the metadata.
-4. Rebuilds the page as real, responsive, semantic code with the [`design-to-code`](skills/design-to-code/SKILL.md) skill. No screenshot pasted behind the page.
-5. Screenshots its own build, puts it **side by side with the original**, and measures the difference tile by tile.
-6. Fixes what does not match and compares again, at least twice per viewport.
-7. Hands you the project with an honest readiness verdict and the comparison images as evidence.
+4. **Probes the original's motion and interaction**: what animates on load and on scroll, how buttons respond to hover and press, and which tabs, accordions, and carousels a visitor can operate.
+5. Rebuilds the page as real, responsive, semantic code with the [`design-to-code`](skills/design-to-code/SKILL.md) skill. No screenshot pasted behind the page.
+6. Screenshots its own build, puts it **side by side with the original**, and measures the difference tile by tile.
+7. Fixes what does not match and compares again, at least twice per viewport.
+8. **Brings it to life**: working showcases, animations, and micro-interactions, each checked against what the probe measured on the original.
+9. Reviews the result and hands you the project with an honest readiness verdict and the comparison images as evidence.
+
+## The skills
+
+| Skill | What it is for | Works on its own |
+|---|---|---|
+| [`reverse-engineer-website`](skills/reverse-engineer-website/SKILL.md) | The workflow you invoke. Capture, probe, build, compare, fix, hand over | Needs `design-to-code` |
+| [`design-to-code`](skills/design-to-code/SKILL.md) | Turns the reference into responsive, accessible code | Yes |
+| [`micro-interactions`](skills/micro-interactions/SKILL.md) | Hover, press, focus, toggle, and copy feedback on every interactive element | Yes |
+| [`web-animations`](skills/web-animations/SKILL.md) | Load entrances, scroll reveals, staggers, sticky headers, marquees, counters, loops | Yes |
+| [`interactive-showcases`](skills/interactive-showcases/SKILL.md) | Tabs, accordions, carousels, pricing toggles, before/after sliders, product demos that actually work | Yes |
+
+The last three also work outside a clone. Ask for them directly on any project:
+
+```text
+Add micro animations to the buttons and cards on this page
+Add scroll animations to the landing page
+Make the feature tabs and the testimonial slider work
+```
+
+When a reference site exists, they measure it and match it. When none exists, they use sensible defaults and stay restrained.
+
+### design.how skills (optional)
+
+The workflow can also use the open skills from [design.how](https://design.how). They are installed with one command and are not copied into this repository:
+
+```bash
+npx skills@latest add https://design.how
+```
+
+| design.how skill | Where the workflow uses it |
+|---|---|
+| `ui-review` | Final review of the finished build: accessibility, keyboard, overflow, ranked findings |
+| `make-font` | An open-licence substitute font fitted to the original's proportions, when no existing open font is close enough |
+| `token-mapping`, `build-design-system` | After the clone matches, when you want it cleaned up into tokens or a design system |
+
+Details and the rules for using them in a clone: [design-how.md](skills/reverse-engineer-website/references/design-how.md).
 
 ## How it works
 
@@ -37,24 +75,28 @@ flowchart LR
     A[User pastes URL] --> B[Agent asks for stack<br/>and Context.dev key]
     B --> C[capture.mjs<br/>Context.dev full-page capture]
     C --> D[slice.mjs<br/>agent inspects every tile]
-    D --> E[design-to-code<br/>build in Next.js or chosen stack]
+    D --> P[probe.mjs<br/>motion and widgets of the original]
+    P --> E[design-to-code<br/>build in Next.js or chosen stack]
     E --> F[snapshot.mjs<br/>screenshot the build]
     F --> G[compare.mjs<br/>side by side + pixel diff]
     G -->|differences| H[Fix root causes]
     H --> F
-    G -->|matches| I[Hand over the project]
+    G -->|matches| L[Showcases, animations,<br/>micro-interactions]
+    L --> Q[probe.mjs on the build<br/>compared with the original]
+    Q -->|missing motion| L
+    Q -->|matches| I[Review and hand over]
 ```
 
 ## Requirements
 
 - A coding agent that supports skills (Factory Droid, Claude Code, Codex, Cursor, and similar).
 - Node.js 20 or newer.
-- Google Chrome, Microsoft Edge, or Chromium on the machine, for screenshots of the build. If none is installed: `npx playwright-core install chromium`.
-- A Context.dev API key. Create a free one at [context.dev/signup](https://www.context.dev/signup). Screenshots do not work without a key.
+- Google Chrome, Microsoft Edge, or Chromium on the machine, for screenshots of the build and for the probe. If none is installed: `npx playwright-core install chromium`.
+- A Context.dev API key. Create a free one at [context.dev/signup](https://www.context.dev/signup). Screenshots do not work without a key. The probe does not need a key.
 
 ## Install
 
-Both skills in this repository are needed: `reverse-engineer-website` drives the workflow and `design-to-code` does the build.
+Install all five skills and keep them side by side. They refer to each other by relative path.
 
 ```bash
 npx skills add https://github.com/Atharvsinh-codez/REA-Website
@@ -63,7 +105,7 @@ npx skills add https://github.com/Atharvsinh-codez/REA-Website
 <details>
 <summary><b>Manual install</b></summary>
 
-Clone the repository and copy both skill folders into your agent's skills directory. Keep them side by side.
+Clone the repository and copy the skill folders into your agent's skills directory.
 
 | Agent | Personal | Per project |
 |---|---|---|
@@ -74,7 +116,7 @@ Clone the repository and copy both skill folders into your agent's skills direct
 ```bash
 git clone https://github.com/Atharvsinh-codez/REA-Website.git
 mkdir -p ~/.factory/skills
-cp -r REA-Website/skills/reverse-engineer-website REA-Website/skills/design-to-code ~/.factory/skills/
+cp -r REA-Website/skills/* ~/.factory/skills/
 ```
 
 </details>
@@ -87,6 +129,12 @@ npm install --prefix ~/.factory/skills/reverse-engineer-website/scripts
 
 The agent runs this itself if you skip it.
 
+Optionally add the design.how skills:
+
+```bash
+npx skills@latest add https://design.how
+```
+
 ## Use it
 
 Open your agent in an empty folder, or in the project where the page should live, and say:
@@ -95,7 +143,7 @@ Open your agent in an empty folder, or in the project where the page should live
 Reverse engineer https://example.com
 ```
 
-Other prompts that trigger the skill: "clone this website", "rebuild this URL in Next.js", "make the same website as this link".
+Other prompts that trigger the skill: "clone this website", "rebuild this URL in Next.js", "make the same website as this link". Say "static copy only" if you do not want the animations and working widgets.
 
 When the agent asks for the Context.dev key, paste it in the chat, or set it yourself first:
 
@@ -113,24 +161,38 @@ REA-Website/
 ├── LICENSE
 └── skills/
     ├── reverse-engineer-website/        the skill you invoke
-    │   ├── SKILL.md                     the workflow the agent follows
+    │   ├── SKILL.md                     the 10-step workflow the agent follows
     │   ├── agents/
     │   │   └── openai.yaml              display name and default prompt
     │   ├── references/
     │   │   ├── context-dev.md           capture options, output, failures, limits
     │   │   ├── build-stack.md           Next.js (recommended), Vite, other stacks
-    │   │   └── comparison-loop.md       how to read the diff and what to fix first
+    │   │   ├── comparison-loop.md       how to read the diff and what to fix first
+    │   │   └── design-how.md            installing and using the design.how skills
     │   └── scripts/
     │       ├── capture.mjs              Context.dev full-page capture
     │       ├── slice.mjs                cut a tall screenshot into readable tiles
+    │       ├── probe.mjs                record motion, hover states, and working widgets
     │       ├── snapshot.mjs             screenshot the local build
     │       ├── compare.mjs              side-by-side images, pixel diff, report
-    │       ├── lib/                     shared helpers
+    │       ├── lib/                     shared helpers (API, images, browser launch)
     │       └── package.json
-    └── design-to-code/                  the build skill, used in step 4
+    ├── design-to-code/                  the build skill
+    │   ├── SKILL.md
+    │   ├── agents/
+    │   └── references/
+    ├── micro-interactions/              hover, press, focus feedback
+    │   ├── SKILL.md
+    │   ├── agents/
+    │   └── references/recipes.md
+    ├── web-animations/                  load, scroll, and looping animation
+    │   ├── SKILL.md
+    │   ├── agents/
+    │   └── references/recipes.md
+    └── interactive-showcases/           tabs, accordions, carousels, demos
         ├── SKILL.md
         ├── agents/
-        └── references/
+        └── references/patterns.md
 ```
 
 During a run the agent keeps its working files in `.rea/` at the root of your project:
@@ -149,7 +211,10 @@ During a run the agent keeps its working files in `.rea/` at the root of your pr
 │   ├── metadata.json        title, description, Open Graph
 │   └── manifest.json        viewports, sizes, warnings, credits used
 ├── build/                   screenshots of your new site
-└── compare/                 side-by-side tiles, diff heatmaps, report.json
+├── compare/                 side-by-side tiles, diff heatmaps, report.json
+└── motion/
+    ├── reference/           probe of the original: summary.md, report.json, contact sheets
+    └── build/               probe of your new site, compared with the reference
 ```
 
 ## The scripts
@@ -160,6 +225,7 @@ You can run every script by hand. Each one prints `--help`.
 |---|---|---|
 | `capture.mjs` | Full-page screenshots per viewport, copy, HTML, images, metadata, through Context.dev | `node capture.mjs https://example.com` |
 | `slice.mjs` | Cuts a full-page screenshot into overlapping 900px tiles and an overview | `node slice.mjs .rea/reference/desktop.png` |
+| `probe.mjs` | Opens a page in a local headless browser and records its animations, hover and press states, and interactive widgets | `node probe.mjs https://example.com` |
 | `snapshot.mjs` | Full-page screenshots of the running build at the same viewports | `node snapshot.mjs http://localhost:3000` |
 | `compare.mjs` | Reference next to build for every tile, a diff heatmap, and a ranked report | `node compare.mjs .rea/reference/desktop.png .rea/build/desktop.png` |
 
@@ -189,21 +255,53 @@ Useful capture options:
 
 The full list is in [context-dev.md](skills/reverse-engineer-website/references/context-dev.md).
 
+### The probe
+
+`probe.mjs` is how the agent sees what a screenshot cannot show. It loads the page, watches the first seconds, scrolls from top to bottom, hovers and presses the controls, and clicks through tabs, accordions, and carousels. It is read-only: after the page loads it blocks every non-GET request and it never submits a form.
+
+It writes a readable `summary.md`, a full `report.json`, and contact sheets (`load-filmstrip.png`, `scroll-reveals.png`, `hover-states.png`, `tabs-N.png`, `accordion-N.png`, `carousel-N.png`).
+
+Run it on the original, then on the build with `--against`, and it prints the two side by side:
+
+```text
+node probe.mjs http://localhost:3000 --out .rea/motion/build --against .rea/motion/reference/report.json
+
+Compared with .rea/motion/reference/report.json
+Measure                      other   this
+onLoadAnimations                 7      0   <- differs
+loopingAnimations                1      0   <- differs
+scrollTriggeredAnimations        2      0   <- differs
+stickyBarsThatChange             1      0   <- differs
+hoverResponding                  3      0   <- differs
+tabSets                          1      1
+tabSetsWorking                   1      0   <- differs
+accordionItemsWorking            2      0   <- differs
+carouselsWorking                 1      0   <- differs
+```
+
+| Option | Use it when |
+|---|---|
+| `--against <report.json>` | Comparing the build with the original |
+| `--reduced-motion` | Checking the reduced-motion version of the build |
+| `--viewport 390x844` | Probing the mobile layout |
+| `--no-interact` | You only want animations, without hovering or clicking anything |
+
 ## Limits
 
 - **One URL is one page.** For a multi-page site, give the agent each URL. It adds them as routes in the same project.
-- **Public pages only.** Pages behind a login, paywall, or bot challenge are out of scope, and the skill will not try to get around them.
+- **Public pages only.** Pages behind a login, paywall, or bot challenge are out of scope, and the skills will not try to get around them. If a site blocks the probe's headless browser, motion and widget states are inferred from the screenshots and reported as inferred.
 - **Page height.** Context.dev caps a screenshot at 40 megapixels, about 27,000px of page at 1440px wide.
 - **Lazy content.** Without `--scroll`, sections that only load while scrolling can come back blank.
-- **Dynamic content.** Carousels, videos, and live counters are captured in one state.
+- **What the probe cannot see.** Motion inside canvas, WebGL, Lottie, and video; effects that follow the pointer; tabs and sliders built from plain `div`s without ARIA roles. The agent looks for those in the screenshots. Canvas and video scenes are kept as media unless you ask for a rebuild.
 - **Fonts.** Commercial fonts are not copied from the original site. The agent uses a licensed or open equivalent and reports the substitution.
-- **Behavior.** The skill reproduces what the page looks like. Back ends, forms, and logged-in features are not recreated.
+- **Behavior.** Widgets on the page work. Back ends, real forms, accounts, and payments are not recreated.
 - **Your responsibility.** Only clone sites whose brand, copy, and images you have the right to reuse.
 
 ## Credits
 
 - [`design-to-code`](https://github.com/Atharvsinh-codez/skills) by Atharv Jadav. The copy in `skills/design-to-code/` is taken from commit `8148865` of that repository, unmodified, under its MIT license.
 - [Context.dev](https://www.context.dev) for the capture API.
+- [design.how](https://design.how) skills by Arlan Marat ([source](https://github.com/arla6ka/design.how), MIT). Referenced and installed on demand, not redistributed here.
 
 ## License
 

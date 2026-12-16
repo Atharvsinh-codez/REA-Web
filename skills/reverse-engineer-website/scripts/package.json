@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "Capture, slice, snapshot, and compare tooling for the reverse-engineer-website skill.",
+  "description": "Capture, slice, snapshot, compare, and motion probe tooling for the reverse-engineer-website skill.",
   "engines": {
     "node": ">=20"
   },
@@ -11,7 +11,8 @@
     "capture": "node capture.mjs",
     "slice": "node slice.mjs",
     "snapshot": "node snapshot.mjs",
-    "compare": "node compare.mjs"
+    "compare": "node compare.mjs",
+    "probe": "node probe.mjs"
   },
   "dependencies": {
     "pixelmatch": "^7.1.0",

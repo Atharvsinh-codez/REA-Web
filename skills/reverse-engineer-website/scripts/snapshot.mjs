@@ -3,8 +3,8 @@
 import { mkdir, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { parseArgs } from 'node:util';
-import { chromium } from 'playwright-core';
 import sharp from 'sharp';
+import { launchBrowser } from './lib/browser.mjs';
 import { fail, parseHttpUrl, resolveViewports } from './lib/common.mjs';
 
 const HELP = `Usage: node snapshot.mjs <local-url> [options]
@@ -58,21 +58,6 @@ const viewports = resolveViewports(values.viewports, {
 });
 if (!['light', 'dark'].includes(values.theme)) fail('--theme must be light or dark');
 
-async function launch() {
-  const attempts = [{ channel: 'chrome' }, { channel: 'msedge' }, {}];
-  const errors = [];
-  for (const options of attempts) {
-    try {
-      return await chromium.launch({ headless: true, ...options });
-    } catch (error) {
-      errors.push(`${options.channel ?? 'bundled chromium'}: ${error.message.split('\n')[0]}`);
-    }
-  }
-  return fail(
-    `no Chromium-based browser could be started.\n${errors.join('\n')}\nInstall one with: npx playwright-core install chromium`,
-  );
-}
-
 async function scrollThrough(page) {
   await page.evaluate(async () => {
     const pause = (ms) => new Promise((done) => setTimeout(done, ms));
@@ -116,7 +101,7 @@ async function capture(page, viewport) {
 }
 
 await mkdir(values.out, { recursive: true });
-const browser = await launch();
+const browser = await launchBrowser();
 const report = { url: target.href, capturedAt: new Date().toISOString(), theme: values.theme, viewports: [] };
 let failed = false;
 
