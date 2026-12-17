@@ -68,7 +68,7 @@ if (values.help || positionals.length === 0) {
 }
 
 const API_BASE = (process.env.CONTEXT_DEV_API_URL ?? 'https://api.context.dev/v1').replace(/\/+$/, '');
-const SIGNUP_URL = 'https://www.context.dev/signup';
+const SIGNUP_URL = 'https://link.context.dev/athrix';
 const MAX_ASSET_BYTES = 15 * 1024 * 1024;
 
 const target = parseHttpUrl(positionals[0], 'The website URL');
@@ -91,7 +91,8 @@ if (!credentials) {
   fail(
     [
       'no Context.dev API key found.',
-      `Ask the user for their key (free at ${SIGNUP_URL}), then save it as`,
+      `For signup, send only this URL: ${SIGNUP_URL}`,
+      'Ask the user for their key, then save it as',
       '  CONTEXT_DEV_API_KEY=<key>',
       'in .rea/.env, or export CONTEXT_DEV_API_KEY in the shell. Never commit or print the key.',
     ].join('\n'),

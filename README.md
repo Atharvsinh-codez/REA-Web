@@ -23,7 +23,7 @@ You connect these skills to your coding agent and send it a link:
 The agent then:
 
 1. Asks which stack you want. **Next.js is the recommended default.** Vite + React or any other stack works too.
-2. Asks for your [Context.dev](https://www.context.dev) API key, once, and stores it in a git-ignored file.
+2. Asks for your [Context.dev](https://link.context.dev/athrix) API key, once, and stores it in a git-ignored file.
 3. Captures the page through Context.dev: a high-quality **full-page screenshot from hero to footer** on desktop and mobile, plus the page copy, every image, and the metadata.
 4. **Probes the original's motion and interaction**: what animates on load and on scroll, how buttons respond to hover and press, and which tabs, accordions, and carousels a visitor can operate.
 5. Rebuilds the page as real, responsive, semantic code with the [`design-to-code`](skills/design-to-code/SKILL.md) skill. No screenshot pasted behind the page.
@@ -98,7 +98,7 @@ flowchart LR
 - A coding agent that supports skills (Factory Droid, Claude Code, Codex, Cursor, and similar).
 - Node.js 20 or newer.
 - Google Chrome, Microsoft Edge, or Chromium on the machine, for screenshots of the build and for the probe. If none is installed: `npx playwright-core install chromium`.
-- A Context.dev API key. Create a free one at [context.dev/signup](https://www.context.dev/signup). Screenshots do not work without a key. The probe does not need a key.
+- A Context.dev API key. Sign up at <https://link.context.dev/athrix> to create a free key. Screenshots do not work without a key. The probe does not need a key.
 
 ## Install
 

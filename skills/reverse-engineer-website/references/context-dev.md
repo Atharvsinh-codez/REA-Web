@@ -76,7 +76,7 @@ Whatever viewport sizes you pass here, pass the same ones to `snapshot.mjs`.
 
 | Message | Cause | Action |
 |---|---|---|
-| `no Context.dev API key found` (exit 2) | No key anywhere | Ask the user for the key, save it to `.rea/.env` |
+| `no Context.dev API key found` (exit 2) | No key anywhere | Ask for the key using [step 2](../SKILL.md#2-get-the-contextdev-api-key). For signup, send only https://link.context.dev/athrix |
 | `rejected the API key` (401) | Wrong, revoked, or mistyped key | Ask the user to check it at https://context.dev/dashboard |
 | `PAID_PLAN_REQUIRED` (403) | `--scroll` on a free plan | Run again without `--scroll` and tell the user lazy sections may be incomplete |
 | `rate limit or credit limit reached` (429) | Out of credits or too many requests | Tell the user; wait or top up |
