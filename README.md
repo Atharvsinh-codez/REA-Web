@@ -1,6 +1,6 @@
 <div align="center">
 
-# REA-Website
+# REA-Web
 
 **Reverse engineer any website. Paste a URL, get the same site back as real code, with its animations and working interactive sections.**
 
@@ -59,7 +59,7 @@ When a reference site exists, they measure it and match it. When none exists, th
 
 ### design.how skills (included)
 
-The nine open skills from [design.how](https://design.how) are included in this repository, so installing REA-Website installs them too. They are unmodified copies under their MIT license.
+The nine open skills from [design.how](https://design.how) are included in this repository, so installing REA-Web installs them too. They are unmodified copies under their MIT license.
 
 | Skill | What it does | Used by the clone workflow |
 |---|---|---|
@@ -105,7 +105,7 @@ flowchart LR
 Install all the skills (five of ours plus the nine from design.how) and keep them side by side. They refer to each other by relative path.
 
 ```bash
-npx skills add https://github.com/Atharvsinh-codez/REA-Website
+npx skills add https://github.com/Atharvsinh-codez/REA-Web
 ```
 
 <details>
@@ -120,9 +120,9 @@ Clone the repository and copy the skill folders into your agent's skills directo
 | Codex | `~/.codex/skills/` | `<repo>/.codex/skills/` |
 
 ```bash
-git clone https://github.com/Atharvsinh-codez/REA-Website.git
+git clone https://github.com/Atharvsinh-codez/REA-Web.git
 mkdir -p ~/.factory/skills
-cp -r REA-Website/skills/* ~/.factory/skills/
+cp -r REA-Web/skills/* ~/.factory/skills/
 ```
 
 </details>
@@ -156,7 +156,7 @@ The agent saves a pasted key to `.rea/.env`, which is git-ignored. It does not p
 ## File structure
 
 ```text
-REA-Website/
+REA-Web/
 ├── README.md
 ├── LICENSE
 └── skills/
@@ -308,6 +308,16 @@ carouselsWorking                 1      0   <- differs
 - **Fonts.** Commercial fonts are not copied from the original site. The agent uses a licensed or open equivalent and reports the substitution.
 - **Behavior.** Widgets on the page work. Back ends, real forms, accounts, and payments are not recreated.
 - **Your responsibility.** Only clone sites whose brand, copy, and images you have the right to reuse.
+
+## Support the project
+
+REA-Web is free and open source. If it saves you time, you can support its development:
+
+[![GitHub Sponsors](https://img.shields.io/badge/GitHub%20Sponsors-sponsor-ea4aaa?style=flat-square&logo=githubsponsors&logoColor=white)](https://github.com/sponsors/Atharvsinh-codez)
+[![Buy Me a Coffee](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-support-ffdd00?style=flat-square&logo=buymeacoffee&logoColor=black)](https://buymeacoffee.com/athrix_codes)
+
+- GitHub Sponsors: <https://github.com/sponsors/Atharvsinh-codez>
+- Buy Me a Coffee: <https://buymeacoffee.com/athrix_codes>
 
 ## Credits
 
