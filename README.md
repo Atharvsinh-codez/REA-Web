@@ -2,6 +2,8 @@
 
 # REA-Web
 
+[![Spark](https://spark.entire.vc/badges/atharvsinh-codez-rea-web/spark.svg?style=flat&theme=orange&metric=none)](https://spark.entire.vc/skills/atharvsinh-codez-rea-web?utm_source=github&utm_medium=readme&utm_campaign=badge&utm_content=flat-orange-none)
+
 **Reverse engineer any website. Paste a URL, get the same site back as real code, with its animations and working interactive sections.**
 
 A set of agent skills that capture a live page with Context.dev, rebuild it with the `design-to-code` skill,
